@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANANTA — العد التنازلي للإصدار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111111;
+      --card: #141416;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.22);
+      --line: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 560px;
+      border: 1px solid var(--accent-soft);
+      padding: 8px;
+      background: #0d0d0f;
+    }
+
+    .card {
+      border: 1.5px solid var(--accent);
+      background: var(--card);
+      padding: 28px 22px 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent-soft);
+      padding: 4px 10px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin: 18px 0 22px;
+    }
+
+    .tz-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tz-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tz-btn.active,
+    .tz-btn:hover {
+      color: var(--bg);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 16px 8px;
+      text-align: center;
+    }
+
+    .num {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(26px, 6.5vw, 40px);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .copy-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent-soft);
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      padding-top: 16px;
+      font-size: 12.5px;
+      direction: ltr;
+    }
+
+    .socials a {
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.92;
+    }
+
+    .socials a:hover {
+      color: var(--accent);
+    }
+
+    .dot {
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 460px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <section class="card">
+      <span class="tag">ANANTA • RELEASE</span>
+      <h1>موعد إصدار أنانتا</h1>
+      <p class="subtitle">15 يناير 2027 — عدّاد مباشر لمتابعة الإطلاق</p>
+
+      <div class="divider"></div>
+
+      <div class="tz-bar" role="group" aria-label="المنطقة الزمنية">
+        <button class="tz-btn active" data-tz="Asia/Riyadh">السعودية (UTC+3)</button>
+        <button class="tz-btn" data-tz="UTC">العالمي (UTC)</button>
+        <button class="tz-btn" data-tz="local">المحلي</button>
+      </div>
+
+      <div class="grid">
+        <div class="box">
+          <div class="num" id="days">000</div>
+          <div class="label">أيام</div>
+        </div>
+        <div class="box">
+          <div class="num" id="hours">00</div>
+          <div class="label">ساعات</div>
+        </div>
+        <div class="box">
+          <div class="num" id="minutes">00</div>
+          <div class="label">دقائق</div>
+        </div>
+        <div class="box">
+          <div class="num" id="seconds">00</div>
+          <div class="label">ثواني</div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <span id="target-display">الهدف: 2027/01/15 — 00:00 (UTC+3)</span>
+        <button class="copy-btn" id="copy-link" type="button">نسخ رابط الصفحة</button>
+      </div>
+
+      <nav class="socials" aria-label="حسابات أنانتا العربية">
+        <a href="https://www.tiktok.com/@ananta_arabic0" target="_blank" rel="noopener noreferrer">♪ @ananta_arabic0</a>
+        <span class="dot">•</span>
+        <a href="https://x.com/ananta_arabic" target="_blank" rel="noopener noreferrer">𝕏 @ananta_arabic</a>
+        <span class="dot">•</span>
+        <a href="https://www.instagram.com/ananta_arabic/" target="_blank" rel="noopener noreferrer">◎ @ananta_arabic</a>
+        <span class="dot">•</span>
+        <a href="https://t.me/ananta_arabic" target="_blank" rel="noopener noreferrer">✈ @ananta_arabic</a>
+      </nav>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">تم النسخ</div>
+
+  <script>
+    // 2027-01-15 00:00:00 بتوقيت السعودية (UTC+3)
+    const TARGET_MS = Date.parse("2027-01-15T00:00:00+03:00");
+    let currentTz = "Asia/Riyadh";
+
+    const els = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+      targetDisplay: document.getElementById("target-display"),
+      toast: document.getElementById("toast"),
+      copyBtn: document.getElementById("copy-link"),
+    };
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      setTimeout(() => els.toast.classList.remove("show"), 1800);
+    }
+
+    function formatTargetText() {
+      const date = new Date(TARGET_MS);
+      if (currentTz === "local") {
+        return `الهدف: ${date.toLocaleString("ar-SA", { dateStyle: "short", timeStyle: "short" })} (المحلي)`;
+      }
+      const fmt = new Intl.DateTimeFormat("en-CA", {
+        timeZone: currentTz,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      const label = currentTz === "Asia/Riyadh" ? "UTC+3" : "UTC";
+      return `الهدف: ${fmt.format(date).replace(",", "")} (${label})`;
+    }
+
+    function tick() {
+      const diff = Math.max(0, TARGET_MS - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+
+      els.days.textContent = String(days).padStart(3, "0");
+      els.hours.textContent = String(hours).padStart(2, "0");
+      els.minutes.textContent = String(minutes).padStart(2, "0");
+      els.seconds.textContent = String(seconds).padStart(2, "0");
+      els.targetDisplay.textContent = formatTargetText();
+    }
+
+    document.querySelectorAll(".tz-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tz-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTz = btn.dataset.tz;
+        tick();
+      });
+    });
+
+    els.copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("تم نسخ الرابط");
+      } catch {
+        showToast("تعذر النسخ تلقائياً");
+      }
+    });
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
